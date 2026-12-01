@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.effect.Glow?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<VBox alignment="CENTER" prefHeight="380.0" prefWidth="360.0" spacing="14.0" style="-fx-background-color: #232323;" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.orlando.taqus.PrimaryController">
+   <children>
+      <Label fx:id="txtTest" text="Tacos Los Taqus" textFill="#f97316">
+         <font>
+            <Font name="System Bold" size="24.0" />
+         </font>
+      </Label>
+      <Label text="Iniciar Sesión" textFill="#e4e4e7">
+         <font>
+            <Font size="14.0" />
+         </font>
+      </Label>
+
+      <VBox spacing="5.0">
+         <children>
+            <Label text="Usuario" textFill="#d4d4d8" />
+            <TextField fx:id="txtUsername" promptText="username" style="-fx-background-color: #323238; -fx-text-fill: white; -fx-prompt-text-fill: #9ca3af; -fx-background-radius: 8; -fx-padding: 8 10 8 10;" />
+         </children>
+      </VBox>
+
+      <VBox spacing="5.0">
+         <children>
+            <Label text="Contraseña" textFill="#d4d4d8" />
+            <PasswordField fx:id="txtPassword" promptText="password" style="-fx-background-color: #323238; -fx-text-fill: white; -fx-prompt-text-fill: #9ca3af; -fx-background-radius: 8; -fx-padding: 8 10 8 10;" />
+         </children>
+      </VBox>
+
+      <Label fx:id="lblMensaje" textFill="#f87171" wrapText="true" />
+
+      <Button fx:id="primaryButton" defaultButton="true" mnemonicParsing="false" onAction="#iniciarSesion" prefWidth="180.0" style="-fx-background-color: #ea580c; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 8; -fx-cursor: hand;" text="Iniciar Sesión">
+         <effect>
+            <Glow level="0.08" />
+         </effect>
+         <font>
+            <Font size="13.0" />
+         </font>
+      </Button>
+   </children>
+   <padding>
+      <Insets bottom="24.0" left="28.0" right="28.0" top="24.0" />
+   </padding>
+</VBox>

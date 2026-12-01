@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Spinner?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<!-- aaqui cambiamos el backgrond de empleado-->
+
+<AnchorPane prefHeight="620.0" prefWidth="940.0" style="-fx-background-color: #ff8736;" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.orlando.taqus.EmpleadoController">
+   <children>
+      <VBox spacing="12.0" AnchorPane.bottomAnchor="15.0" AnchorPane.leftAnchor="15.0" AnchorPane.rightAnchor="15.0" AnchorPane.topAnchor="15.0">
+         <children>
+            <!-- Encabezado Punto de Venta -->
+            <HBox alignment="CENTER_LEFT" spacing="12.0" style="-fx-background-color: #27272a; -fx-background-radius: 10; -fx-padding: 12 18 12 18;">
+               <children>
+                  <Label text="PUNTO DE VENTA — TACOS LOS TAQUS" textFill="#f97316">
+                     <font>
+                        <Font name="System Bold" size="18.0" />
+                     </font>
+                  </Label>
+                  <Region HBox.hgrow="ALWAYS" />
+                  <Label fx:id="lblEmpleado" text="Atiende: -" textFill="#e4e4e7">
+                     <font>
+                        <Font size="14.0" />
+                     </font>
+                  </Label>
+                  <Button fx:id="btnCerrarSesion" mnemonicParsing="false" onAction="#cerrarSesion" style="-fx-background-color: #3f3f46; -fx-text-fill: white; -fx-background-radius: 7; -fx-cursor: hand;" text="Cerrar Sesión">
+                     <font>
+                        <Font size="14.0" />
+                     </font></Button>
+               </children>
+            </HBox>
+            <TabPane tabClosingPolicy="UNAVAILABLE" VBox.vgrow="ALWAYS">
+               <tabs>
+                  <Tab style="-fx-background-color: #ff8736; -fx-font-weight: bold;" text="Servicio y Cobro">
+                     <content>
+                        <VBox spacing="12.0" style="-fx-background-color: #ffffff; -fx-padding: 15;">
+                           <children>
+                              <HBox alignment="CENTER_LEFT" spacing="10.0">
+                                 <children>
+                                    <Label text="Mesa:" textFill="#27272a">
+                                       <font>
+                                          <Font size="13.0" />
+                                       </font></Label>
+                                    <ComboBox fx:id="cmbMesas" prefWidth="210.0" />
+                                    <Button mnemonicParsing="false" onAction="#alternarEstadoMesa" style="-fx-background-color: #e4e4e7; -fx-text-fill: #18181b; -fx-background-radius: 7; -fx-cursor: hand;" text="Libre / Ocupada">
+                                       <font>
+                                          <Font size="14.0" />
+                                       </font></Button>
+
+                                    <Label text="Producto:" textFill="#27272a">
+                                       <font>
+                                          <Font size="13.0" />
+                                       </font></Label>
+                                    <ComboBox fx:id="cmbProductos" prefWidth="190.0" />
+
+                                    <Label text="Cant:" textFill="#27272a">
+                                       <font>
+                                          <Font size="13.0" />
+                                       </font></Label>
+                                    <Spinner fx:id="spnCantidad" editable="true" prefWidth="75.0" />
+
+                                    <Button mnemonicParsing="false" onAction="#agregarProducto" style="-fx-background-color: #16a34a; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 8; -fx-cursor: hand;" text="+ Agregar">
+                                       <font>
+                                          <Font size="14.0" />
+                                       </font></Button>
+                                 </children>
+                              </HBox>
+
+                              <Label fx:id="lblEstadoVenta" textFill="#52525b" />
+
+                              <!-- Tabla Comanda actual -->
+                              <TableView fx:id="tablaComanda" VBox.vgrow="ALWAYS">
+                                 <columns>
+                                    <TableColumn fx:id="colCmdId" prefWidth="80.0" text="ID Prod" />
+                                    <TableColumn fx:id="colCmdNombre" prefWidth="300.0" text="Producto" />
+                                    <TableColumn fx:id="colCmdPrecio" prefWidth="140.0" text="Precio Unit." />
+                                    <TableColumn fx:id="colCmdCantidad" prefWidth="110.0" text="Cantidad" />
+                                    <TableColumn fx:id="colCmdSubtotal" prefWidth="150.0" text="Subtotal" />
+                                 </columns>
+                              </TableView>
+
+                              <!-- Pie de comanda: quitar, cancelar, total y cobrar -->
+                              <HBox alignment="CENTER_LEFT" spacing="12.0">
+                                 <children>
+                                    <Button mnemonicParsing="false" onAction="#quitarProducto" style="-fx-background-color: #e4e4e7; -fx-text-fill: #18181b; -fx-background-radius: 8; -fx-cursor: hand;" text="Quitar Seleccionado">
+                                       <font>
+                                          <Font size="14.0" />
+                                       </font></Button>
+                                    <Button mnemonicParsing="false" onAction="#cancelarComanda" style="-fx-background-color: #e4e4e7; -fx-text-fill: #18181b; -fx-background-radius: 8; -fx-cursor: hand;" text="Cancelar Servicio">
+                                       <font>
+                                          <Font size="14.0" />
+                                       </font></Button>
+                                    <Region HBox.hgrow="ALWAYS" />
+                                    <Label fx:id="lblTotal" text="TOTAL: $0.00" textFill="#c2410c">
+                                       <font>
+                                          <Font name="System Bold" size="22.0" />
+                                       </font>
+                                    </Label>
+                                    <Button mnemonicParsing="false" onAction="#finalizarVenta" prefHeight="42.0" prefWidth="200.0" style="-fx-background-color: #c2410c; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 8; -fx-cursor: hand;" text="FINALIZAR Y COBRAR">
+                                       <font>
+                                          <Font size="14.0" />
+                                       </font></Button>
+                                 </children>
+                              </HBox>
+                           </children>
+                        </VBox>
+                     </content>
+                  </Tab>
+
+                  <!-- PESTAÑA 2: HISTORIAL DE VENTAS -->
+                  <Tab style="-fx-font-weight: bold; -fx-background-color: #ff8736;" text="Historial de Ventas">
+                     <content>
+                        <VBox spacing="12.0" style="-fx-background-color: #ffffff; -fx-padding: 15;">
+                           <children>
+                              <HBox alignment="CENTER_RIGHT">
+                                 <children>
+                                    <Button mnemonicParsing="false" onAction="#refrescarHistorial" style="-fx-background-color: #2563eb; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 8; -fx-cursor: hand;" text="Actualizar Historial" />
+                                 </children>
+                              </HBox>
+                              <TableView fx:id="tablaHistorial" VBox.vgrow="ALWAYS">
+                                 <columns>
+                                    <TableColumn fx:id="colHistId" prefWidth="90.0" text="ID Venta" />
+                                    <TableColumn fx:id="colHistFecha" prefWidth="210.0" text="Fecha y Hora" />
+                                    <TableColumn fx:id="colHistMesa" prefWidth="100.0" text="Mesa" />
+                                    <TableColumn fx:id="colHistEmpleado" prefWidth="240.0" text="Empleado" />
+                                    <TableColumn fx:id="colHistTotal" prefWidth="150.0" text="Monto Total" />
+                                 </columns>
+                              </TableView>
+                           </children>
+                        </VBox>
+                     </content>
+                  </Tab>
+               </tabs>
+            </TabPane>
+         </children>
+      </VBox>
+   </children>
+</AnchorPane>
