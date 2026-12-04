@@ -1,4 +1,5 @@
 com\orlando\taqus\EmpleadoController$VentaItem.class
+com\orlando\taqus\TicketPDF.class
 com\orlando\taqus\AdminController.class
 com\orlando\taqus\PrimaryController.class
 com\orlando\taqus\EmpleadoController.class

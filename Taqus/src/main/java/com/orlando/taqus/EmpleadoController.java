@@ -1,11 +1,14 @@
 package com.orlando.taqus;
 
+import java.io.File;
 import java.io.IOException;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
+import java.util.ArrayList;
+import java.util.List;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
@@ -22,48 +25,33 @@ import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
+import javafx.scene.layout.TilePane;
+import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 
 public class EmpleadoController {
 
-    @FXML
-    private Label lblEmpleado;
-    @FXML
-    private Button btnCerrarSesion;
-    @FXML
-    private ComboBox<MesaItem> cmbMesas;
-    @FXML
-    private ComboBox<ProductoItem> cmbProductos;
-    @FXML
-    private Spinner<Integer> spnCantidad;
-    @FXML
-    private Label lblEstadoVenta;
-    @FXML
-    private TableView<RenglonComanda> tablaComanda;
-    @FXML
-    private TableColumn<RenglonComanda, Integer> colCmdId;
-    @FXML
-    private TableColumn<RenglonComanda, String> colCmdNombre;
-    @FXML
-    private TableColumn<RenglonComanda, Double> colCmdPrecio;
-    @FXML
-    private TableColumn<RenglonComanda, Integer> colCmdCantidad;
-    @FXML
-    private TableColumn<RenglonComanda, Double> colCmdSubtotal;
-    @FXML
-    private Label lblTotal;
-    @FXML
-    private TableView<VentaItem> tablaHistorial;
-    @FXML
-    private TableColumn<VentaItem, Integer> colHistId;
-    @FXML
-    private TableColumn<VentaItem, String> colHistFecha;
-    @FXML
-    private TableColumn<VentaItem, Integer> colHistMesa;
-    @FXML
-    private TableColumn<VentaItem, String> colHistEmpleado;
-    @FXML
-    private TableColumn<VentaItem, Double> colHistTotal;
+    @FXML private Label lblEmpleado;
+    @FXML private Button btnCerrarSesion;
+    @FXML private ComboBox<MesaItem> cmbMesas;
+    @FXML private ComboBox<ProductoItem> cmbProductos;
+    @FXML private Spinner<Integer> spnCantidad;
+    @FXML private Label lblEstadoVenta;
+    @FXML private TableView<RenglonComanda> tablaComanda;
+    @FXML private TableColumn<RenglonComanda, Integer> colCmdId;
+    @FXML private TableColumn<RenglonComanda, String> colCmdNombre;
+    @FXML private TableColumn<RenglonComanda, Double> colCmdPrecio;
+    @FXML private TableColumn<RenglonComanda, Integer> colCmdCantidad;
+    @FXML private TableColumn<RenglonComanda, Double> colCmdSubtotal;
+    @FXML private Label lblTotal;
+    @FXML private TableView<VentaItem> tablaHistorial;
+    @FXML private TableColumn<VentaItem, Integer> colHistId;
+    @FXML private TableColumn<VentaItem, String> colHistFecha;
+    @FXML private TableColumn<VentaItem, Integer> colHistMesa;
+    @FXML private TableColumn<VentaItem, String> colHistEmpleado;
+    @FXML private TableColumn<VentaItem, Double> colHistTotal;
+    @FXML private TilePane gridProductos;
 
     private final ObservableList<RenglonComanda> datosComanda = FXCollections.observableArrayList();
     private final ObservableList<VentaItem> datosHistorial = FXCollections.observableArrayList();
@@ -95,13 +83,14 @@ public class EmpleadoController {
     }
 
     public void setUsuarioSesion(String username) {
-        String sql = "select e.id_empleado, e.nombre "
-                + "from Empleado e "
-                + "INNER JOIN Usuario u ON e.id_usuario = u.id_usuario "
-                + "where u.username = ?;";
+        String sql = "SELECT e.id_empleado, e.nombre "
+                   + "FROM Empleado e "
+                   + "INNER JOIN Usuario u ON e.id_usuario = u.id_usuario "
+                   + "WHERE u.username = ?;";
 
         BDConexion bd = new BDConexion();
-        try (Connection conn = bd.conectar(); PreparedStatement ps = conn.prepareStatement(sql)) {
+        try (Connection conn = bd.conectar();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setString(1, username);
             try (ResultSet rs = ps.executeQuery()) {
                 if (rs.next()) {
@@ -121,15 +110,17 @@ public class EmpleadoController {
 
     private void cargarMesas() {
         ObservableList<MesaItem> mesas = FXCollections.observableArrayList();
-        String sql = "select id_mesa, capacidad, estado from Mesa ORDER BY id_mesa ASC;";
+        String sql = "SELECT id_mesa, capacidad, estado FROM Mesa ORDER BY id_mesa ASC;";
 
         BDConexion bd = new BDConexion();
-        try (Connection conn = bd.conectar(); PreparedStatement ps = conn.prepareStatement(sql); ResultSet rs = ps.executeQuery()) {
+        try (Connection conn = bd.conectar();
+             PreparedStatement ps = conn.prepareStatement(sql);
+             ResultSet rs = ps.executeQuery()) {
             while (rs.next()) {
                 mesas.add(new MesaItem(
-                        rs.getInt("id_mesa"),
-                        rs.getInt("capacidad"),
-                        rs.getString("estado")
+                    rs.getInt("id_mesa"),
+                    rs.getInt("capacidad"),
+                    rs.getString("estado")
                 ));
             }
             cmbMesas.setItems(mesas);
@@ -144,22 +135,26 @@ public class EmpleadoController {
     }
 
     private void cargarProductos() {
-        ObservableList<ProductoItem> productos = FXCollections.observableArrayList();
-        String sql = "select id_producto, nombre, precio from Producto ORDER BY id_producto ASC;";
+        List<ProductoItem> productos = new ArrayList<>();
+        String sql = "SELECT id_producto, nombre, precio, imagen FROM Producto ORDER BY id_producto ASC;";
 
         BDConexion bd = new BDConexion();
-        try (Connection conn = bd.conectar(); PreparedStatement ps = conn.prepareStatement(sql); ResultSet rs = ps.executeQuery()) {
+        try (Connection conn = bd.conectar();
+             PreparedStatement ps = conn.prepareStatement(sql);
+             ResultSet rs = ps.executeQuery()) {
             while (rs.next()) {
                 productos.add(new ProductoItem(
-                        rs.getInt("id_producto"),
-                        rs.getString("nombre"),
-                        rs.getDouble("precio")
+                    rs.getInt("id_producto"),
+                    rs.getString("nombre"),
+                    rs.getDouble("precio"),
+                    rs.getString("imagen")
                 ));
             }
-            cmbProductos.setItems(productos);
+            cmbProductos.setItems(FXCollections.observableArrayList(productos));
             if (!productos.isEmpty()) {
                 cmbProductos.getSelectionModel().selectFirst();
             }
+            dibujarCardsProductos(productos);
         } catch (SQLException e) {
             lblEstadoVenta.setText("Error al cargar productos: " + e.getMessage());
         } finally {
@@ -167,26 +162,99 @@ public class EmpleadoController {
         }
     }
 
+    private void dibujarCardsProductos(List<ProductoItem> productos) {
+        if (gridProductos == null) {
+            return;
+        }
+        gridProductos.getChildren().clear();
+
+        for (int i = 0; i < productos.size(); i++) {
+            ProductoItem p = productos.get(i);
+
+            VBox card = new VBox(6);
+            card.getStyleClass().add("product-card");
+            card.setPrefWidth(130);
+
+            Image img = cargarImagenProducto(p.getRutaImagen());
+            ImageView imgView = new ImageView(img);
+            imgView.setFitWidth(72);
+            imgView.setFitHeight(72);
+            imgView.setPreserveRatio(true);
+
+            Label lblNombre = new Label(p.getNombre());
+            lblNombre.getStyleClass().add("card-title");
+            lblNombre.setWrapText(true);
+
+            Label lblPrecio = new Label("$" + String.format("%.2f", p.getPrecio()));
+            lblPrecio.getStyleClass().add("card-price");
+
+            card.getChildren().addAll(imgView, lblNombre, lblPrecio);
+            card.setOnMouseClicked(event -> agregarRenglonAComanda(p, spnCantidad.getValue()));
+
+            gridProductos.getChildren().add(card);
+        }
+    }
+
+    private Image cargarImagenProducto(String rutaImagen) {
+        if (rutaImagen != null && !rutaImagen.trim().isEmpty()) {
+            File archivo = new File(rutaImagen.trim());
+            if (archivo.exists() && archivo.isFile()) {
+                return new Image(archivo.toURI().toString(), 72, 72, true, true);
+            }
+        }
+        var stream = getClass().getResourceAsStream("/Taqus512.png");
+        return stream != null ? new Image(stream, 72, 72, true, true) : null;
+    }
+
+    private void agregarRenglonAComanda(ProductoItem prod, int cant) {
+        if (prod == null || cant <= 0) {
+            return;
+        }
+
+        for (int i = 0; i < datosComanda.size(); i++) {
+            RenglonComanda r = datosComanda.get(i);
+            if (r.getIdProducto() == prod.getIdProducto()) {
+                r.setCantidad(r.getCantidad() + cant);
+                tablaComanda.refresh();
+                actualizarTotal();
+                lblEstadoVenta.setText("");
+                return;
+            }
+        }
+
+        datosComanda.add(new RenglonComanda(prod.getIdProducto(), prod.getNombre(), prod.getPrecio(), cant));
+        actualizarTotal();
+        lblEstadoVenta.setText("");
+    }
+
+    @FXML
+    private void agregarProducto() {
+        ProductoItem prod = cmbProductos.getSelectionModel().getSelectedItem();
+        agregarRenglonAComanda(prod, spnCantidad.getValue());
+    }
+
     private void cargarHistorial() {
         datosHistorial.clear();
-        String sql = "select v.id_venta, v.fecha, v.id_mesa, e.nombre AS empleado, v.monto_total "
-                + "from Venta v "
-                + "INNER JOIN Empleado e ON v.id_empleado = e.id_empleado "
-                + "ORDER BY v.id_venta DESC;";
+        String sql = "SELECT v.id_venta, v.fecha, v.id_mesa, e.nombre AS empleado, v.monto_total "
+                   + "FROM Venta v "
+                   + "INNER JOIN Empleado e ON v.id_empleado = e.id_empleado "
+                   + "ORDER BY v.id_venta DESC;";
 
         BDConexion bd = new BDConexion();
-        try (Connection conn = bd.conectar(); PreparedStatement ps = conn.prepareStatement(sql); ResultSet rs = ps.executeQuery()) {
+        try (Connection conn = bd.conectar();
+             PreparedStatement ps = conn.prepareStatement(sql);
+             ResultSet rs = ps.executeQuery()) {
             while (rs.next()) {
                 datosHistorial.add(new VentaItem(
-                        rs.getInt("id_venta"),
-                        rs.getString("fecha"),
-                        rs.getInt("id_mesa"),
-                        rs.getString("empleado"),
-                        rs.getDouble("monto_total")
+                    rs.getInt("id_venta"),
+                    rs.getString("fecha"),
+                    rs.getInt("id_mesa"),
+                    rs.getString("empleado"),
+                    rs.getDouble("monto_total")
                 ));
             }
         } catch (SQLException e) {
-            lblEstadoVenta.setText("Error al cargar historial: "+e.getMessage());
+            lblEstadoVenta.setText("Error al cargar historial: " + e.getMessage());
         } finally {
             bd.desconectar();
         }
@@ -199,42 +267,21 @@ public class EmpleadoController {
             return;
         }
         String nuevoEstado = "LIBRE".equalsIgnoreCase(mesa.getEstado()) ? "OCUPADA" : "LIBRE";
-        String sql = "update Mesa set estado=? where id_mesa = ?;";
+        String sql = "UPDATE Mesa SET estado = ? WHERE id_mesa = ?;";
 
         BDConexion bd = new BDConexion();
-        try (Connection conn = bd.conectar(); PreparedStatement ps = conn.prepareStatement(sql)) {
+        try (Connection conn = bd.conectar();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setString(1, nuevoEstado);
             ps.setInt(2, mesa.getIdMesa());
             ps.executeUpdate();
             cargarMesas();
-            lblEstadoVenta.setText("Mesa #" + mesa.getIdMesa() + " marcada como "+nuevoEstado);
+            lblEstadoVenta.setText("Mesa #" + mesa.getIdMesa() + " marcada como " + nuevoEstado);
         } catch (SQLException e) {
-            lblEstadoVenta.setText("Error al cambiar estado de mesa: "+e.getMessage());
+            lblEstadoVenta.setText("Error al cambiar estado de mesa: " + e.getMessage());
         } finally {
             bd.desconectar();
         }
-    }
-
-    @FXML
-    private void agregarProducto() {
-        ProductoItem prod = cmbProductos.getSelectionModel().getSelectedItem();
-        if (prod == null) {
-            return;
-        }
-        int cant = spnCantidad.getValue();
-        for (int i = 0; i < datosComanda.size(); i++) {
-            RenglonComanda r = datosComanda.get(i);
-            if (r.getIdProducto() == prod.getIdProducto()) {
-                r.setCantidad(r.getCantidad() + cant);
-                tablaComanda.refresh();
-                actualizarTotal();
-                return;
-            }
-        }
-
-        datosComanda.add(new RenglonComanda(prod.getIdProducto(), prod.getNombre(), prod.getPrecio(), cant));
-        actualizarTotal();
-        lblEstadoVenta.setText("");
     }
 
     @FXML
@@ -250,7 +297,7 @@ public class EmpleadoController {
     private void cancelarComanda() {
         datosComanda.clear();
         actualizarTotal();
-        lblEstadoVenta.setText("servico cancelado");
+        lblEstadoVenta.setText("Servicio cancelado");
     }
 
     private double calcularTotal() {
@@ -278,19 +325,22 @@ public class EmpleadoController {
         }
 
         double total = calcularTotal();
-        String sqlVenta = "insert into Venta (id_mesa, id_empleado, monto_total) values (?, ?, ?)";
-        String sqlDetalle = "insert into Detalle_Venta (id_venta, id_producto, cantidad, subtotal) values (?, ?, ?, ?)";
-        String sqlMesa = "update Mesa set estado='LIBRE' where id_mesa=?;";
+        String sqlVenta = "INSERT INTO Venta (id_mesa, id_empleado, monto_total) VALUES (?, ?, ?);";
+        String sqlDetalle = "INSERT INTO Detalle_Venta (id_venta, id_producto, cantidad, subtotal) VALUES (?, ?, ?, ?);";
+        String sqlMesa = "UPDATE Mesa SET estado = 'LIBRE' WHERE id_mesa = ?;";
+
         BDConexion bd = new BDConexion();
         Connection conn = bd.conectar();
         try {
             conn.setAutoCommit(false);
             int idVentaGenerada;
+
             try (PreparedStatement psV = conn.prepareStatement(sqlVenta, Statement.RETURN_GENERATED_KEYS)) {
                 psV.setInt(1, mesa.getIdMesa());
                 psV.setInt(2, idEmpleadoActivo);
                 psV.setDouble(3, total);
                 psV.executeUpdate();
+
                 try (ResultSet keys = psV.getGeneratedKeys()) {
                     if (!keys.next()) {
                         throw new SQLException("No se generó id_venta.");
@@ -298,6 +348,7 @@ public class EmpleadoController {
                     idVentaGenerada = keys.getInt(1);
                 }
             }
+
             try (PreparedStatement psD = conn.prepareStatement(sqlDetalle)) {
                 for (int i = 0; i < datosComanda.size(); i++) {
                     RenglonComanda r = datosComanda.get(i);
@@ -316,6 +367,12 @@ public class EmpleadoController {
             }
 
             conn.commit();
+
+            try {
+                TicketPDF.generar(idVentaGenerada, mesa.getIdMesa(), nombreEmpleadoActivo, total, datosComanda);
+            } catch (Exception exPdf) {
+                lblEstadoVenta.setText("Venta guardada, pero error al crear PDF: " + exPdf.getMessage());
+            }
 
             Alert alert = new Alert(Alert.AlertType.INFORMATION);
             alert.setTitle("Venta registrada");
@@ -370,9 +427,7 @@ public class EmpleadoController {
         }
     }
 
-    //////////////7 mesas y producrtos
     public static class MesaItem {
-
         private final int idMesa;
         private final int capacidad;
         private final String estado;
@@ -383,17 +438,9 @@ public class EmpleadoController {
             this.estado = estado;
         }
 
-        public int getIdMesa() {
-            return idMesa;
-        }
-
-        public int getCapacidad() {
-            return capacidad;
-        }
-
-        public String getEstado() {
-            return estado;
-        }
+        public int getIdMesa() { return idMesa; }
+        public int getCapacidad() { return capacidad; }
+        public String getEstado() { return estado; }
 
         @Override
         public String toString() {
@@ -402,28 +449,22 @@ public class EmpleadoController {
     }
 
     public static class ProductoItem {
-
         private final int idProducto;
         private final String nombre;
         private final double precio;
+        private final String rutaImagen;
 
-        public ProductoItem(int idProducto, String nombre, double precio) {
+        public ProductoItem(int idProducto, String nombre, double precio, String rutaImagen) {
             this.idProducto = idProducto;
             this.nombre = nombre;
             this.precio = precio;
+            this.rutaImagen = rutaImagen;
         }
 
-        public int getIdProducto() {
-            return idProducto;
-        }
-
-        public String getNombre() {
-            return nombre;
-        }
-
-        public double getPrecio() {
-            return precio;
-        }
+        public int getIdProducto() { return idProducto; }
+        public String getNombre() { return nombre; }
+        public double getPrecio() { return precio; }
+        public String getRutaImagen() { return rutaImagen; }
 
         @Override
         public String toString() {
@@ -432,7 +473,6 @@ public class EmpleadoController {
     }
 
     public static class RenglonComanda {
-
         private final int idProducto;
         private final String nombreProducto;
         private final double precioUnitario;
@@ -447,34 +487,18 @@ public class EmpleadoController {
             this.subtotal = precioUnitario * cantidad;
         }
 
-        public int getIdProducto() {
-            return idProducto;
-        }
-
-        public String getNombreProducto() {
-            return nombreProducto;
-        }
-
-        public double getPrecioUnitario() {
-            return precioUnitario;
-        }
-
-        public int getCantidad() {
-            return cantidad;
-        }
-
+        public int getIdProducto() { return idProducto; }
+        public String getNombreProducto() { return nombreProducto; }
+        public double getPrecioUnitario() { return precioUnitario; }
+        public int getCantidad() { return cantidad; }
         public void setCantidad(int cantidad) {
             this.cantidad = cantidad;
             this.subtotal = this.precioUnitario * cantidad;
         }
-
-        public double getSubtotal() {
-            return subtotal;
-        }
+        public double getSubtotal() { return subtotal; }
     }
 
     public static class VentaItem {
-
         private final int idVenta;
         private final String fecha;
         private final int idMesa;
@@ -489,24 +513,10 @@ public class EmpleadoController {
             this.montoTotal = montoTotal;
         }
 
-        public int getIdVenta() {
-            return idVenta;
-        }
-
-        public String getFecha() {
-            return fecha;
-        }
-
-        public int getIdMesa() {
-            return idMesa;
-        }
-
-        public String getNombreEmpleado() {
-            return nombreEmpleado;
-        }
-
-        public double getMontoTotal() {
-            return montoTotal;
-        }
+        public int getIdVenta() { return idVenta; }
+        public String getFecha() { return fecha; }
+        public int getIdMesa() { return idMesa; }
+        public String getNombreEmpleado() { return nombreEmpleado; }
+        public double getMontoTotal() { return montoTotal; }
     }
 }

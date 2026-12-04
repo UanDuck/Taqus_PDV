@@ -16,152 +16,166 @@
 <?import javafx.scene.text.Font?>
 
 <AnchorPane prefHeight="620.0" prefWidth="920.0" style="-fx-background-color: #18181b;" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.orlando.taqus.AdminController">
-   <children>
-      <VBox spacing="12.0" AnchorPane.bottomAnchor="15.0" AnchorPane.leftAnchor="15.0" AnchorPane.rightAnchor="15.0" AnchorPane.topAnchor="15.0">
-         <children>
-            <!-- Encabezado Admin -->
-            <HBox alignment="CENTER_LEFT" spacing="12.0" style="-fx-background-color: #27272a; -fx-background-radius: 10; -fx-padding: 12 18 12 18;">
-               <children>
-                  <Label text="PANEL DE ADMINISTRACIÓN — TACOS LOS TAQUS" textFill="#ff781e">
-                     <font>
-                        <Font name="System Bold" size="18.0" />
-                     </font>
-                  </Label>
-                  <Region HBox.hgrow="ALWAYS" />
-                  <Button fx:id="btnCerrarSesion" mnemonicParsing="false" onAction="#cerrarSesion" style="-fx-background-color: #3f3f46; -fx-text-fill: white; -fx-background-radius: 7; -fx-cursor: hand;" text="Cerrar Sesión">
-                     <font>
-                        <Font size="14.0" />
-                     </font></Button>
-               </children>
-            </HBox>
+    <children>
+        <VBox spacing="12.0" AnchorPane.bottomAnchor="15.0" AnchorPane.leftAnchor="15.0" AnchorPane.rightAnchor="15.0" AnchorPane.topAnchor="15.0">
+            <children>
+                <!-- Encabezado Admin -->
+                <HBox alignment="CENTER_LEFT" spacing="12.0" style="-fx-background-color: #27272a; -fx-background-radius: 10; -fx-padding: 12 18 12 18;">
+                    <children>
+                        <Label text="PANEL DE ADMINISTRACIÓN — TACOS LOS TAQUS" textFill="#ff781e">
+                            <font>
+                                <Font name="System Bold" size="18.0" />
+                            </font>
+                        </Label>
+                        <Region HBox.hgrow="ALWAYS" />
+                        <Button fx:id="btnCerrarSesion" mnemonicParsing="false" onAction="#cerrarSesion" style="-fx-background-color: #3f3f46; -fx-text-fill: white; -fx-background-radius: 7; -fx-cursor: hand;" text="Cerrar Sesión">
+                            <font>
+                                <Font size="14.0" />
+                            </font>
+                        </Button>
+                    </children>
+                </HBox>
 
-            <!-- Pestañas -->
-            <TabPane fx:id="tabPaneAdmin" style="-fx-background-color: #c6570e;" tabClosingPolicy="UNAVAILABLE" VBox.vgrow="ALWAYS">
-               <tabs>
-                  <!-- PESTAÑA EMPLEADO -->
-                  <Tab fx:id="tabEmpleado" style="-fx-background-color: #ff8736; -fx-text-fill: white; -fx-font-weight: bold;" text="Empleado">
-                     <content>
-                        <VBox spacing="12.0" style="-fx-background-color: #ffffff; -fx-padding: 15;">
-                           <children>
-                              <HBox alignment="CENTER_LEFT" spacing="10.0">
-                                 <children>
-                                    <VBox spacing="4.0" HBox.hgrow="ALWAYS">
-                                       <children>
-                                          <Label text="Nombre" textFill="#27272a" />
-                                          <TextField fx:id="txtNombreEmp" promptText="Nombre completo" />
-                                       </children>
-                                    </VBox>
-                                    <VBox prefWidth="150.0" spacing="4.0">
-                                       <children>
-                                          <Label text="User" textFill="#27272a" />
-                                          <TextField fx:id="txtUserEmp" promptText="Usuario" />
-                                       </children>
-                                    </VBox>
-                                    <VBox prefWidth="150.0" spacing="4.0">
-                                       <children>
-                                          <Label text="Passw" textFill="#27272a" />
-                                          <PasswordField fx:id="txtPassEmp" promptText="Contraseña" />
-                                       </children>
-                                    </VBox>
-                                    <VBox prefWidth="150.0" spacing="4.0">
-                                       <children>
-                                          <Label text="Tipo/puesto" textFill="#27272a" />
-                                          <ComboBox fx:id="cmbTipoEmp" maxWidth="1.7976931348623157E308" />
-                                       </children>
-                                    </VBox>
-                                 </children>
-                              </HBox>
-                              <!--baratr de busqueda -->
-                              <HBox alignment="CENTER_LEFT" spacing="10.0">
-                                 <children>
-                                    <Label text="Buscar empleado:" textFill="#52525b" />
-                                    <TextField fx:id="txtBuscarEmp" onAction="#buscarEmpleado" prefWidth="240.0" promptText="Nombre o user..." />
-                                    <Label fx:id="lblEstadoEmp" textFill="#e88937">
-                                       <font>
-                                          <Font size="14.0" />
-                                       </font></Label>
-                                    <Button fx:id="btnLimpiarE" mnemonicParsing="false" onAction="#limpiarE" prefWidth="130.0" style="-fx-background-color: #bababa; -fx-text-fill: #18181b; -fx-font-weight: bold; -fx-background-radius: 8; -fx-cursor: hand;" text="Limpiar" />
-                                 </children>
-                              </HBox>
-                              <TableView fx:id="tablaEmpleados" fixedCellSize="0.0" VBox.vgrow="ALWAYS">
-                                 <columns>
-                                    <TableColumn fx:id="colEmpId" prefWidth="80.0" text="Id" />
-                                    <TableColumn fx:id="colEmpNombre" prefWidth="240.0" text="Nombre" />
-                                    <TableColumn fx:id="colEmpUser" prefWidth="170.0" text="User" />
-                                    <TableColumn fx:id="colEmpPass" prefWidth="170.0" text="Passw" />
-                                    <TableColumn fx:id="colEmpTipo" prefWidth="180.0" text="Tipo/puesto" />
-                                 </columns>
-                              </TableView>
+                <!-- Pestañas -->
+                <TabPane fx:id="tabPaneAdmin" style="-fx-background-color: #c6570e;" tabClosingPolicy="UNAVAILABLE" VBox.vgrow="ALWAYS">
+                    <tabs>
+                        <!-- PESTAÑA EMPLEADO -->
+                        <Tab fx:id="tabEmpleado" style="-fx-background-color: #ff8736; -fx-text-fill: white; -fx-font-weight: bold;" text="Empleado">
+                            <content>
+                                <VBox spacing="12.0" style="-fx-background-color: #ffffff; -fx-padding: 15;">
+                                    <children>
+                                        <HBox alignment="CENTER_LEFT" spacing="10.0">
+                                            <children>
+                                                <VBox spacing="4.0" HBox.hgrow="ALWAYS">
+                                                    <children>
+                                                        <Label text="Nombre" textFill="#27272a" />
+                                                        <TextField fx:id="txtNombreEmp" promptText="Nombre completo" />
+                                                    </children>
+                                                </VBox>
+                                                <VBox prefWidth="150.0" spacing="4.0">
+                                                    <children>
+                                                        <Label text="User" textFill="#27272a" />
+                                                        <TextField fx:id="txtUserEmp" promptText="Usuario" />
+                                                    </children>
+                                                </VBox>
+                                                <VBox prefWidth="150.0" spacing="4.0">
+                                                    <children>
+                                                        <Label text="Passw" textFill="#27272a" />
+                                                        <PasswordField fx:id="txtPassEmp" promptText="Contraseña" />
+                                                    </children>
+                                                </VBox>
+                                                <VBox prefWidth="150.0" spacing="4.0">
+                                                    <children>
+                                                        <Label text="Tipo/puesto" textFill="#27272a" />
+                                                        <ComboBox fx:id="cmbTipoEmp" maxWidth="1.7976931348623157E308" />
+                                                    </children>
+                                                </VBox>
+                                            </children>
+                                        </HBox>
+                                        <!--baratr de busqueda -->
+                                        <HBox alignment="CENTER_LEFT" spacing="10.0">
+                                            <children>
+                                                <Label text="Buscar empleado:" textFill="#52525b" />
+                                                <TextField fx:id="txtBuscarEmp" onAction="#buscarEmpleado" prefWidth="240.0" promptText="Nombre o user..." />
+                                                <Label fx:id="lblEstadoEmp" textFill="#e88937">
+                                                    <font>
+                                                        <Font size="14.0" />
+                                                    </font>
+                                                </Label>
+                                                <Button fx:id="btnLimpiarE" mnemonicParsing="false" onAction="#limpiarE" prefWidth="130.0" style="-fx-background-color: #bababa; -fx-text-fill: #18181b; -fx-font-weight: bold; -fx-background-radius: 8; -fx-cursor: hand;" text="Limpiar" />
+                                            </children>
+                                        </HBox>
+                                        <TableView fx:id="tablaEmpleados" fixedCellSize="0.0" VBox.vgrow="ALWAYS">
+                                            <columns>
+                                                <TableColumn fx:id="colEmpId" prefWidth="80.0" text="Id" />
+                                                <TableColumn fx:id="colEmpNombre" prefWidth="240.0" text="Nombre" />
+                                                <TableColumn fx:id="colEmpUser" prefWidth="170.0" text="User" />
+                                                <TableColumn fx:id="colEmpPass" prefWidth="170.0" text="Passw" />
+                                                <TableColumn fx:id="colEmpTipo" prefWidth="180.0" text="Tipo/puesto" />
+                                            </columns>
+                                        </TableView>
 
-                              <!-- botones CRUD empleado -->
-                              <HBox alignment="CENTER" spacing="16.0">
-                                 <children>
-                                    <Button fx:id="btnInsertarEmp" mnemonicParsing="false" onAction="#insertarEmpleado" prefWidth="130.0" style="-fx-background-color: #16a34a; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 8; -fx-cursor: hand;" text="Insertar" />
-                                    <Button fx:id="btnModificarEmp" mnemonicParsing="false" onAction="#modificarEmpleado" prefWidth="130.0" style="-fx-background-color: #eab308; -fx-text-fill: #18181b; -fx-font-weight: bold; -fx-background-radius: 8; -fx-cursor: hand;" text="Modificar" />
-                                    <Button fx:id="btnEliminarEmp" mnemonicParsing="false" onAction="#eliminarEmpleado" prefWidth="130.0" style="-fx-background-color: #dc2626; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 8; -fx-cursor: hand;" text="Eliminar" />
-                                    <Button fx:id="btnBuscarEmp" mnemonicParsing="false" onAction="#buscarEmpleado" prefWidth="130.0" style="-fx-background-color: #2563eb; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 8; -fx-cursor: hand;" text="Buscar" />
-                                 </children>
-                              </HBox>
-                           </children>
-                        </VBox>
-                     </content>
-                  </Tab>
+                                        <!-- botones CRUD empleado -->
+                                        <HBox alignment="CENTER" spacing="16.0">
+                                            <children>
+                                                <Button fx:id="btnInsertarEmp" mnemonicParsing="false" onAction="#insertarEmpleado" prefWidth="130.0" style="-fx-background-color: #16a34a; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 8; -fx-cursor: hand;" text="Insertar" />
+                                                <Button fx:id="btnModificarEmp" mnemonicParsing="false" onAction="#modificarEmpleado" prefWidth="130.0" style="-fx-background-color: #eab308; -fx-text-fill: #18181b; -fx-font-weight: bold; -fx-background-radius: 8; -fx-cursor: hand;" text="Modificar" />
+                                                <Button fx:id="btnEliminarEmp" mnemonicParsing="false" onAction="#eliminarEmpleado" prefWidth="130.0" style="-fx-background-color: #dc2626; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 8; -fx-cursor: hand;" text="Eliminar" />
+                                                <Button fx:id="btnBuscarEmp" mnemonicParsing="false" onAction="#buscarEmpleado" prefWidth="130.0" style="-fx-background-color: #2563eb; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 8; -fx-cursor: hand;" text="Buscar" />
+                                            </children>
+                                        </HBox>
+                                    </children>
+                                </VBox>
+                            </content>
+                        </Tab>
 
-                  <!-- pestaña prod -->
-                  <Tab fx:id="tabProducto" style="-fx-background-color: #ff8736; -fx-text-fill: white; -fx-font-weight: bold;" text="Producto">
-                     <content>
-                        <VBox spacing="12.0" style="-fx-background-color: #ffffff; -fx-padding: 15;">
-                           <children>
-                              <HBox alignment="CENTER_LEFT" spacing="12.0">
-                                 <children>
-                                    <VBox spacing="4.0" HBox.hgrow="ALWAYS">
-                                       <children>
-                                          <Label text="Nombre del producto" textFill="#27272a" />
-                                          <TextField fx:id="txtNombreProd" promptText="Ej. Taco, Bebida, Torta" />
-                                       </children>
-                                    </VBox>
-                                    <VBox prefWidth="180.0" spacing="4.0">
-                                       <children>
-                                          <Label text="Precio" textFill="#27272a" />
-                                          <TextField fx:id="txtPrecioProd" promptText="Ej. 23.00" />
-                                       </children>
-                                    </VBox>
-                                 </children>
-                              </HBox>
+                        <!-- pestana prod -->
+                        <Tab fx:id="tabProducto" style="-fx-background-color: #ff8736; -fx-text-fill: white; -fx-font-weight: bold;" text="Producto">
+                            <content>
+                                <VBox spacing="12.0" style="-fx-background-color: #ffffff; -fx-padding: 15;">
+                                    <children>
+                                        <HBox alignment="CENTER_LEFT" spacing="12.0">
+                                            <children>
+                                                <VBox spacing="4.0" HBox.hgrow="ALWAYS">
+                                                    <children>
+                                                        <Label text="Nombre del producto" textFill="#27272a" />
+                                                        <TextField fx:id="txtNombreProd" promptText="Ej. Taco, Bebida, Torta" />
+                                                    </children>
+                                                </VBox>
+                                                <VBox spacing="4.0" prefWidth="130.0">
+                                                    <children>
+                                                        <Label text="Precio" textFill="#27272a" />
+                                                        <TextField fx:id="txtPrecioProd" promptText="Ej. 23.00" />
+                                                    </children>
+                                                </VBox>
+                                                <VBox spacing="4.0" HBox.hgrow="ALWAYS">
+                                                    <children>
+                                                        <Label text="Ruta de imagen" textFill="#27272a" />
+                                                        <HBox spacing="6.0">
+                                                            <children>
+                                                                <TextField fx:id="txtImagenProd" promptText="Ruta del archivo (.png / .jpg)" HBox.hgrow="ALWAYS" />
+                                                                <Button fx:id="btnElegirImagen" mnemonicParsing="false" onAction="#elegirImagenProducto" text="Imagen..." />
+                                                            </children>
+                                                        </HBox>
+                                                    </children>
+                                                </VBox>
+                                            </children>
+                                        </HBox>
 
-                              <!--barra de busqueda -->
-                              <HBox alignment="CENTER_LEFT" spacing="10.0">
-                                 <children>
-                                    <Label text="Buscar producto:" textFill="#52525b" />
-                                    <TextField fx:id="txtBuscarProd" prefWidth="240.0" promptText="Nombre del producto..." />
-                                    <Label fx:id="lblEstadoProd" textFill="#71717a" />
-                                    <Button fx:id="btnLimpiarP" mnemonicParsing="false" onAction="#limpiarP" prefWidth="130.0" style="-fx-background-color: #bababa; -fx-text-fill: #18181b; -fx-font-weight: bold; -fx-background-radius: 8; -fx-cursor: hand;" text="Limpiar" />
-                                 </children>
-                              </HBox>
-                              <TableView fx:id="tablaProductos" VBox.vgrow="ALWAYS">
-                                 <columns>
-                                    <TableColumn fx:id="colProdId" prefWidth="110.0" text="id_p" />
-                                    <TableColumn fx:id="colProdNombre" prefWidth="420.0" text="Nombre" />
-                                    <TableColumn fx:id="colProdPrecio" prefWidth="200.0" text="Precio" />
-                                 </columns>
-                              </TableView>
+                                        <!--barra de busqueda -->
+                                        <HBox alignment="CENTER_LEFT" spacing="10.0">
+                                            <children>
+                                                <Label text="Buscar producto:" textFill="#52525b" />
+                                                <TextField fx:id="txtBuscarProd" prefWidth="240.0" promptText="Nombre del producto..." />
+                                                <Label fx:id="lblEstadoProd" textFill="#71717a" />
+                                                <Button fx:id="btnLimpiarP" mnemonicParsing="false" onAction="#limpiarP" prefWidth="130.0" style="-fx-background-color: #bababa; -fx-text-fill: #18181b; -fx-font-weight: bold; -fx-background-radius: 8; -fx-cursor: hand;" text="Limpiar" />
+                                            </children>
+                                        </HBox>
+                                        <TableView fx:id="tablaProductos" VBox.vgrow="ALWAYS">
+                                            <columns>
+                                                <TableColumn fx:id="colProdImagen" prefWidth="80.0" text="Imagen" />
+                                                <TableColumn fx:id="colProdId" prefWidth="90.0" text="id_p" />
+                                                <TableColumn fx:id="colProdNombre" prefWidth="360.0" text="Nombre" />
+                                                <TableColumn fx:id="colProdPrecio" prefWidth="150.0" text="Precio" />
+                                            </columns>
+                                        </TableView>
 
-                              <!--  CRUD producto -->
-                              <HBox alignment="CENTER" spacing="16.0">
-                                 <children>
-                                    <Button fx:id="btnInsertarProd" mnemonicParsing="false" onAction="#insertarProducto" prefWidth="130.0" style="-fx-background-color: #16a34a; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 8; -fx-cursor: hand;" text="Insertar" />
-                                    <Button fx:id="btnModificarProd" mnemonicParsing="false" onAction="#modificarProducto" prefWidth="130.0" style="-fx-background-color: #eab308; -fx-text-fill: #18181b; -fx-font-weight: bold; -fx-background-radius: 8; -fx-cursor: hand;" text="Modificar" />
-                                    <Button fx:id="btnEliminarProd" mnemonicParsing="false" onAction="#eliminarProducto" prefWidth="130.0" style="-fx-background-color: #dc2626; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 8; -fx-cursor: hand;" text="Eliminar" />
-                                    <Button fx:id="btnBuscarProd" mnemonicParsing="false" onAction="#buscarProducto" prefWidth="130.0" style="-fx-background-color: #2563eb; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 8; -fx-cursor: hand;" text="Buscar" />
-                                 </children>
-                              </HBox>
-                           </children>
-                        </VBox>
-                     </content>
-                  </Tab>
-               </tabs>
-            </TabPane>
-         </children>
-      </VBox>
-   </children>
+                                        <!--  CRUD producto -->
+                                        <HBox alignment="CENTER" spacing="16.0">
+                                            <children>
+                                                <Button fx:id="btnInsertarProd" mnemonicParsing="false" onAction="#insertarProducto" prefWidth="130.0" style="-fx-background-color: #16a34a; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 8; -fx-cursor: hand;" text="Insertar" />
+                                                <Button fx:id="btnModificarProd" mnemonicParsing="false" onAction="#modificarProducto" prefWidth="130.0" style="-fx-background-color: #eab308; -fx-text-fill: #18181b; -fx-font-weight: bold; -fx-background-radius: 8; -fx-cursor: hand;" text="Modificar" />
+                                                <Button fx:id="btnEliminarProd" mnemonicParsing="false" onAction="#eliminarProducto" prefWidth="130.0" style="-fx-background-color: #dc2626; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 8; -fx-cursor: hand;" text="Eliminar" />
+                                                <Button fx:id="btnBuscarProd" mnemonicParsing="false" onAction="#buscarProducto" prefWidth="130.0" style="-fx-background-color: #2563eb; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 8; -fx-cursor: hand;" text="Buscar" />
+                                            </children>
+                                        </HBox>
+                                    </children>
+                                </VBox>
+                            </content>
+                        </Tab>
+                    </tabs>
+                </TabPane>
+            </children>
+        </VBox>
+    </children>
 </AnchorPane>

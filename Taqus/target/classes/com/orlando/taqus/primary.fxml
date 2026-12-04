@@ -6,6 +6,8 @@
 <?import javafx.scene.control.PasswordField?>
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.effect.Glow?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
@@ -16,6 +18,11 @@
             <Font name="System Bold" size="24.0" />
          </font>
       </Label>
+      <ImageView blendMode="LIGHTEN" fitHeight="165.0" fitWidth="194.0" pickOnBounds="true" smooth="false">
+         <image>
+            <Image url="@../../../Taqus512.png" />
+         </image>
+      </ImageView>
       <Label text="Iniciar Sesión" textFill="#e4e4e7">
          <font>
             <Font size="14.0" />

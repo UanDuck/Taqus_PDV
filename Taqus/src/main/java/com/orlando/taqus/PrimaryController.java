@@ -31,8 +31,10 @@ public class PrimaryController {
     private Button primaryButton;
 
     @FXML    private void iniciarSesion() {
-        String username = txtUsername.getText().trim();
-        String password = txtPassword.getText().trim();
+        Stage stage = (Stage) primaryButton.getScene().getWindow();
+        stage.setTitle("Tacos Los Taqus");
+        String username=txtUsername.getText().trim();
+        String password=txtPassword.getText().trim();
         if (username.isEmpty() || password.isEmpty()) {
             lblMensaje.setText("Completa usuario y contrasenia");
             return;
